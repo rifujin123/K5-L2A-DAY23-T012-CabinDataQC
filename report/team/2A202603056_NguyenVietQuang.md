@@ -27,20 +27,20 @@ Toàn script sau tích hợp sinh 38 cờ, trong đó 26 cờ riêng biệt trú
 
 ### Cờ pose trên CAB-B01
 
-`ket-qua/report_CAB-B01.csv` hiện có bốn cờ TODO-7 cần kiểm tra thủ công:
+Quang đã review bốn cờ TODO-7 trong `ket-qua/report_CAB-B01.csv`; kết quả và hướng sửa được ghi thành `I-038`–`I-041` trong `ket-qua/issue_list.csv`:
 
 | Ảnh | Annotation | Cờ | Nội dung |
 |---:|---|---|---|
-| 23 | `ann=160` | `pose_dao_lr` | Vai 7/6 và hông 13/12 bị đảo thứ tự trái/phải. |
-| 26 | `ann=180` | `pose_occ_out` | Điểm 14 đồng thời có `occluded=1` và `outside=1`. |
-| 28 | `ann=194` | `pose_thieu_scope` | Có 5 điểm Visible nhưng thiếu `UNCERTAIN_SCOPE`. |
-| 31 | `ann=206` | `thieu_pose` | Person không có điểm pose. |
+| 23 | `ann=160` | `pose_dao_lr` | Review xác nhận toàn bộ cặp điểm đối xứng bị đảo; cần đổi lại Point ID theo ảnh. |
+| 26 | `ann=180` | `pose_occ_out` | Ghế che gối 14/15; point 14 giữ `occluded=1`, đổi `outside=0`; point 15 đã đúng trạng thái. |
+| 28 | `ann=194` | `pose_thieu_scope` | Năm mốc 1–5 đều Visible, tổng Visible là 5; pose có thể đúng nhưng vẫn cần `UNCERTAIN_SCOPE`. |
+| 31 | `ann=206` | `thieu_pose` | Review xác nhận person cần có pose 17 điểm. |
 
-Đây là cờ cần người kiểm tra trong CVAT, chưa được kết luận là lỗi nhãn. Quy tắc “mốc đầu 1–5” hiện được triển khai theo cách hiểu có ít nhất một điểm Visible trong nhóm 1–5; cần Thường xác nhận trước khi chốt.
+Các kết quả đã được ghi vào issue list; nhãn gốc chưa được sửa trong CVAT. Với `ann=194`, nên đặt `scope=UNCERTAIN_SCOPE`: scope đánh dấu độ bao phủ pose không chắc chắn khi có ít hơn 6 điểm Visible, dù năm điểm hiện có được gán đúng. Cả năm điểm 1–5 đều Visible nên ca này thỏa điều kiện hiện đang dùng. Cách hiểu chung cho ca chỉ còn các mốc khác vẫn cần Thường xác nhận.
 
 ## Kết luận
 
-Phần code và kiểm thử TODO-7 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Kết luận kiểm tra CAB-B01 còn chờ người review bốn cờ pose và xác nhận cách hiểu điều kiện “mốc đầu 1–5”. Báo cáo này không đưa ra quyết định Release/Hold/Rework cho toàn lô.
+Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Các sửa nhãn trong CVAT còn chờ thực hiện; báo cáo này không đưa ra quyết định Release/Hold/Rework cho toàn lô.
 
 ## Điều rút ra
 
