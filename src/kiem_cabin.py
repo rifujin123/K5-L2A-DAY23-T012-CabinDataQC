@@ -304,7 +304,42 @@ def todo4_dms_ear(L):
     Đừng dùng một ngưỡng chung 0,2 cho mọi người: thử rồi xem clip đeo kính trong lô luyện.
     Mỗi cờ là câu hỏi: nhãn sai (mắt nhắm thật) hay điểm Bài 3 sai (lóa kính)? -> mở video.
     """
-    pass
+    for clip, frames in sorted(L["frames"].items()):
+        values = []
+        for row in sorted(frames, key=lambda r: int(r["frame"])):
+            frame = int(row["frame"])
+            points = {
+                int(p["point_id"]): (float(p["x"]), float(p["y"]))
+                for p in L["diem"].get((clip, frame), [])
+                if p.get("x") not in (None, "") and p.get("y") not in (None, "")
+                and p.get("outside") == "0"
+            }
+            values.append((frame, row["eye"], {
+                eye: ear_mat(points, eye) for eye in EAR_DIEM
+            }))
+
+        warnings = defaultdict(list)
+        for eye in EAR_DIEM:
+            opened = [ears[eye] for _, label, ears in values
+                      if label == "open" and ears[eye] is not None and math.isfinite(ears[eye])]
+            if not opened:
+                continue
+            baseline = statistics.median(opened)
+            if baseline <= 0:
+                continue
+            threshold = 0.45 * baseline
+            suspicious = [frame for frame, label, ears in values
+                          if label == "open" and ears[eye] is not None
+                          and math.isfinite(ears[eye]) and ears[eye] < threshold]
+            for start, end in gop_frame(suspicious):
+                if end - start + 1 >= 5:
+                    warnings[(start, end)].append(
+                        f"{eye}: EAR < {threshold:.4f} (45% trung vị mở {baseline:.4f})")
+        # Hai mắt cùng gắn cờ một đoạn được ghi chung, vẫn tính ngưỡng riêng từng mắt.
+        for (start, end), details in sorted(warnings.items()):
+            flag("dms", clip, f"{start}-{end}", "ear_vs_nhan", "tb", "DMS × Bài 3",
+                 f"eye=open liên tục {end-start+1} frame; " + "; ".join(details)
+                 + "; mở video để phân biệt nhãn mắt sai và landmark sai")
 
 def todo5_bai3_cau_truc(L):
     """TODO-5 (Bài 3, Facial Landmark 50). Với mỗi (clip, frame):
@@ -314,7 +349,50 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    errors = defaultdict(lambda: defaultdict(list))
+    keys = set(L["diem"])
+    keys.update((clip, int(row["frame"])) for clip, rows in L["frames"].items() for row in rows)
+    for clip, frame in sorted(keys):
+        groups = defaultdict(list)
+        for point in L["diem"].get((clip, frame), []):
+            groups[point.get("group") or "F1"].append(point)
+        if not groups:
+            groups["F1"] = []
+        for group, rows in sorted(groups.items()):
+            found = defaultdict(list)
+            counts = Counter(int(p["point_id"]) for p in rows)
+            duplicates = sorted(pid for pid, count in counts.items() if count > 1)
+            if duplicates:
+                found["trung_point_id"].append(f"point_id lặp: {duplicates}")
+            missing = [name for name, ids in SKELETON.items() if not set(ids).intersection(counts)]
+            if missing:
+                found["thieu_skeleton"].append("không có dòng điểm của: " + ", ".join(missing))
+            contradictory = sorted({int(p["point_id"]) for p in rows
+                                    if p.get("occluded") == "1" and p.get("outside") == "1"})
+            if contradictory:
+                found["occ_va_out"].append(f"occluded=outside=1: {contradictory}")
+            points = {
+                int(p["point_id"]): (float(p["x"]), float(p["y"]))
+                for p in rows
+                if p.get("x") not in (None, "") and p.get("y") not in (None, "")
+                and p.get("outside") == "0"
+            }
+            for left, right in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+                xs_left = [points[pid][0] for pid in SKELETON[left]
+                           if pid in points and all(map(math.isfinite, points[pid]))]
+                xs_right = [points[pid][0] for pid in SKELETON[right]
+                            if pid in points and all(map(math.isfinite, points[pid]))]
+                if xs_left and xs_right and statistics.mean(xs_left) >= statistics.mean(xs_right):
+                    found["dao_trai_phai"].append(f"x trung bình {left} >= {right} (trái/phải theo ảnh)")
+            for rule, details in found.items():
+                errors[(clip, group, rule)][frame].extend(details)
+
+    for (clip, group, rule), by_frame in sorted(errors.items()):
+        for start, end in gop_frame(by_frame):
+            details = sorted({detail for frame, items in by_frame.items()
+                              if start <= frame <= end for detail in items})
+            flag("dms", clip, f"{start}-{end}", rule, "cao", "Bài 3",
+                 f"group={group}; " + "; ".join(details))
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).

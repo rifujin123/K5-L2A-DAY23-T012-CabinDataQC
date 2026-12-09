@@ -1,0 +1,110 @@
+[
+  {
+    "phan": "dms",
+    "doi_tuong": "cab_1003",
+    "vi_tri": "154-171",
+    "quy_tac": "ear_vs_nhan",
+    "muc": "tb",
+    "bai": "DMS × Bài 3",
+    "chi_tiet": "eye=open liên tục 18 frame; mattrai: EAR < 0.0945 (45% trung vị mở 0.2099); mở video để phân biệt nhãn mắt sai và landmark sai",
+    "ma_issue": "I-032",
+    "sample_frame": 162,
+    "image": "ket-qua/issue/2A202603079/I-032.png",
+    "face_bbox_xyxy": [
+      477,
+      227,
+      796,
+      537
+    ]
+  },
+  {
+    "phan": "dms",
+    "doi_tuong": "cab_1004",
+    "vi_tri": "92-109",
+    "quy_tac": "ear_vs_nhan",
+    "muc": "tb",
+    "bai": "DMS × Bài 3",
+    "chi_tiet": "eye=open liên tục 18 frame; mattrai: EAR < 0.1339 (45% trung vị mở 0.2975); matphai: EAR < 0.1363 (45% trung vị mở 0.3029); mở video để phân biệt nhãn mắt sai và landmark sai",
+    "ma_issue": "I-033",
+    "sample_frame": 100,
+    "image": "ket-qua/issue/2A202603079/I-033.png",
+    "face_bbox_xyxy": [
+      489,
+      231,
+      807,
+      540
+    ]
+  },
+  {
+    "phan": "dms",
+    "doi_tuong": "cab_1002",
+    "vi_tri": "30-60",
+    "quy_tac": "dao_trai_phai",
+    "muc": "cao",
+    "bai": "Bài 3",
+    "chi_tiet": "group=F1; x trung bình longmaytrai >= longmayphai (trái/phải theo ảnh); x trung bình mattrai >= matphai (trái/phải theo ảnh)",
+    "ma_issue": "I-034",
+    "sample_frame": 45,
+    "image": "ket-qua/issue/2A202603079/I-034.png",
+    "face_bbox_xyxy": [
+      493,
+      226,
+      806,
+      533
+    ]
+  },
+  {
+    "phan": "dms",
+    "doi_tuong": "cab_1005",
+    "vi_tri": "200-209",
+    "quy_tac": "trung_point_id",
+    "muc": "cao",
+    "bai": "Bài 3",
+    "chi_tiet": "group=F1; point_id lặp: [20]",
+    "ma_issue": "I-035",
+    "sample_frame": 204,
+    "image": "ket-qua/issue/2A202603079/I-035.png",
+    "face_bbox_xyxy": [
+      471,
+      223,
+      789,
+      533
+    ]
+  },
+  {
+    "phan": "dms",
+    "doi_tuong": "cab_1006",
+    "vi_tri": "220-230",
+    "quy_tac": "occ_va_out",
+    "muc": "cao",
+    "bai": "Bài 3",
+    "chi_tiet": "group=F1; occluded=outside=1: [27]",
+    "ma_issue": "I-036",
+    "sample_frame": 225,
+    "image": "ket-qua/issue/2A202603079/I-036.png",
+    "face_bbox_xyxy": [
+      480,
+      270,
+      780,
+      562
+    ]
+  },
+  {
+    "phan": "dms",
+    "doi_tuong": "cab_1006",
+    "vi_tri": "20-80",
+    "quy_tac": "thieu_skeleton",
+    "muc": "cao",
+    "bai": "Bài 3",
+    "chi_tiet": "group=F1; không có dòng điểm của: longmayphai",
+    "ma_issue": "I-037",
+    "sample_frame": 50,
+    "image": "ket-qua/issue/2A202603079/I-037.png",
+    "face_bbox_xyxy": [
+      498,
+      278,
+      798,
+      570
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+dms,cab_9004,142-159,ear_vs_nhan,tb,DMS × Bài 3,eye=open liên tục 18 frame; mattrai: EAR < 0.1350 (45% trung vị mở 0.2999); matphai: EAR < 0.1375 (45% trung vị mở 0.3055); mở video để phân biệt nhãn mắt sai và landmark sai
+dms,cab_9002,160-190,dao_trai_phai,cao,Bài 3,group=F1; x trung bình longmaytrai >= longmayphai (trái/phải theo ảnh); x trung bình mattrai >= matphai (trái/phải theo ảnh)
+dms,cab_9003,300-310,occ_va_out,cao,Bài 3,group=F1; occluded=outside=1: [33]
+dms,cab_9003,40-49,trung_point_id,cao,Bài 3,group=F1; point_id lặp: [20]

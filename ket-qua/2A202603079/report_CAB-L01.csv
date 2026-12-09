@@ -1,0 +1,29 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+dms,cab_9003,100-239,end_nho_hon_start,cao,DMS,dòng 5: end < start
+dms,cab_9004,48-53,su_kien_qua_ngan,cao,DMS,dòng 6: eyes_closed 6 frame
+oms,2,ann=10;13,trung_ghe,cao,Bài 1,"ghế S3: ['adult', 'adult']"
+oms,5,ann=29,tre_ghe_lai,cao,Bài 1,TRE O GHE LAI
+oms,6,ann=32,thieu_thuoc_tinh,cao,Bài 1,THIEU belt
+hoso,cab_2018.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012 (P012): trang_thai=da_rut
+hoso,cab_2030.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015 (P015): thiếu ô tick: lien_he
+hoso,cab_2046.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012 (P012): trang_thai=da_rut
+hoso,cab_2048.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015 (P015): thiếu ô tick: lien_he
+hoso,cab_2062.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015 (P015): thiếu ô tick: lien_he
+hoso,cab_2071.mp4,consent_id,thieu_phieu,cao,Ô 2,clip thật (P008) thiếu consent_id
+hoso,cab_2092.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012 (P012): trang_thai=da_rut
+hoso,cab_2094.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012 (P012): trang_thai=da_rut
+hoso,cab_2097.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012 (P012): trang_thai=da_rut
+hoso,cab_2115.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C015 (P015): thiếu ô tick: lien_he
+hoso,cab_2119.mp4,consent_id,phieu_khong_hop_le,cao,Ô 2,phiếu C012 (P012): trang_thai=da_rut
+hoso,syn_0001.png,split,synth_trong_test,cao,Ô 3,dữ liệu synthetic (SYN-0001) nằm trong tập test
+hoso,syn_0002.png,split,synth_trong_test,cao,Ô 3,dữ liệu synthetic (SYN-0002) nằm trong tập test
+hoso,P003,split,ro_ri_nguoi,cao,Ô 3,"P003 xuất hiện ở nhiều tập: test, train"
+hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang × nang_gat: 0/5 clip thật (thiếu 5)
+hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang × ham: 3/5 clip thật (thiếu 2)
+hoso,ma_tran,khong|ham,o_thieu,tb,Ô 1,ô khong × ham: 0/5 clip thật (thiếu 5)
+dms,cab_9004,142-159,ear_vs_nhan,tb,DMS × Bài 3,eye=open liên tục 18 frame; mattrai: EAR < 0.1350 (45% trung vị mở 0.2999); matphai: EAR < 0.1375 (45% trung vị mở 0.3055); mở video để phân biệt nhãn mắt sai và landmark sai
+dms,cab_9002,160-190,dao_trai_phai,cao,Bài 3,group=F1; x trung bình longmaytrai >= longmayphai (trái/phải theo ảnh); x trung bình mattrai >= matphai (trái/phải theo ảnh)
+dms,cab_9003,300-310,occ_va_out,cao,Bài 3,group=F1; occluded=outside=1: [33]
+dms,cab_9003,40-49,trung_point_id,cao,Bài 3,group=F1; point_id lặp: [20]
+hoso,cab_2006.mp4,ghi_chu,danh_tinh_gps,cao,Ô 2,"toạ độ vị trí trong ghi_chu: 10.7769,106.7009"
+hoso,Le_Thi_Hoa_dms02.mp4,file,danh_tinh_ten,cao,Ô 2,nghi tên thật trong file: Le_Thi
