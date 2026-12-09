@@ -1,0 +1,7 @@
+phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
+dms,cab_1003,154-171,ear_vs_nhan,tb,DMS × Bài 3,eye=open liên tục 18 frame; mattrai: EAR < 0.0945 (45% trung vị mở 0.2099); mở video để phân biệt nhãn mắt sai và landmark sai
+dms,cab_1004,92-109,ear_vs_nhan,tb,DMS × Bài 3,eye=open liên tục 18 frame; mattrai: EAR < 0.1339 (45% trung vị mở 0.2975); matphai: EAR < 0.1363 (45% trung vị mở 0.3029); mở video để phân biệt nhãn mắt sai và landmark sai
+dms,cab_1002,30-60,dao_trai_phai,cao,Bài 3,group=F1; x trung bình longmaytrai >= longmayphai (trái/phải theo ảnh); x trung bình mattrai >= matphai (trái/phải theo ảnh)
+dms,cab_1005,200-209,trung_point_id,cao,Bài 3,group=F1; point_id lặp: [20]
+dms,cab_1006,220-230,occ_va_out,cao,Bài 3,group=F1; occluded=outside=1: [27]
+dms,cab_1006,20-80,thieu_skeleton,cao,Bài 3,group=F1; không có dòng điểm của: longmayphai
