@@ -1,0 +1,57 @@
+{
+  "student": "2A202603079 - Phạm Đức Mạnh",
+  "branch": "2A202603079-ear-landmark",
+  "tests": {
+    "passed": 26,
+    "total": 26,
+    "new_test_methods": 12,
+    "synthetic_TODO4": {
+      "wrong_cases_detected": "5/5",
+      "valid_cases_flagged": "0/5"
+    },
+    "synthetic_TODO5": {
+      "wrong_cases_detected": "5/5",
+      "valid_cases_flagged": "0/5"
+    }
+  },
+  "training_own": {
+    "flags": 4,
+    "precision": 1.0,
+    "recall_within_TODO45": 1.0,
+    "matched": 4,
+    "expected": 4
+  },
+  "training_all_before": {
+    "flags": 24,
+    "precision": 1.0,
+    "recall": 0.6153846153846154
+  },
+  "training_all_after": {
+    "flags": 28,
+    "precision": 1.0,
+    "recall": 0.7692307692307693
+  },
+  "CAB_B01_own_flags": 6,
+  "CAB_B01_ground_truth_available": false,
+  "peer_review": "Chờ Lê Tuấn Khôi kiểm chéo; không xác nhận thay sinh viên",
+  "historical_results_commit": "e880f9c",
+  "integration": {
+    "base_main": "516ace1bf88c5095dab45835e5bd0a71e5c76301",
+    "tests_passed": 35,
+    "training_flags": 36,
+    "training_precision": 0.9230769230769231,
+    "training_recall": 0.9230769230769231,
+    "CAB_B01_flags": 51,
+    "issue_id_mapping": {
+      "I-019": "I-032",
+      "I-020": "I-033",
+      "I-021": "I-034",
+      "I-022": "I-035",
+      "I-023": "I-036",
+      "I-024": "I-037"
+    },
+    "preserved_main_issues": 31,
+    "merged_issue_count": 37,
+    "peer_review": "Chờ Lê Tuấn Khôi"
+  }
+}
