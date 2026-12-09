@@ -326,9 +326,54 @@ def todo7_bai4_pose(L):
     - person không có skeleton nào;
     - điểm vừa occluded=1 vừa outside=1;
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
-    - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
+    - vai/hông đảo L/R theo ảnh. Theo quy ước, x(7) < x(6) và x(13) < x(12)
+      là đúng; chỉ báo khi thứ tự bị đảo. KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    ten_lop = L["ten_lop"]
+    for img, anns in L["anh"].items():
+        for a in anns:
+            if ten_lop[a["category_id"]] != "person":
+                continue
+
+            ann_id = int(a["id"])
+            vi_tri = f"ann={ann_id}"
+            pts = L["pose"].get(ann_id, {})
+            if not pts:
+                flag("oms", img, vi_tri, "thieu_pose", "cao", "Bài 4",
+                     "person không có điểm pose")
+                continue
+
+            loi_occ_out = [str(i) for i, p in pts.items()
+                           if p["occluded"] == "1" and p["outside"] == "1"]
+            if loi_occ_out:
+                flag("oms", img, vi_tri, "pose_occ_out", "cao", "Bài 4",
+                     "điểm vừa occluded vừa outside: " + ",".join(loi_occ_out))
+
+            visible = {
+                i: p for i, p in pts.items()
+                if p["x"] != "" and p["y"] != ""
+                and p["occluded"] == "0" and p["outside"] == "0"
+            }
+            moc_dau_con_visible = any(i in visible for i in MOC_DAU)
+            scope = next((p["scope"].strip() for p in pts.values()
+                          if p.get("scope", "").strip()), "")
+            if (moc_dau_con_visible
+                    and len(visible) < NGUONG_POSE_VISIBLE
+                    and scope != "UNCERTAIN_SCOPE"):
+                flag("oms", img, vi_tri, "pose_thieu_scope", "cao", "Bài 4",
+                     f"chỉ có {len(visible)} điểm Visible, thiếu UNCERTAIN_SCOPE")
+
+            # Chỉ so vai (6/7) và hông (12/13); bỏ qua cổ tay vì có thể khoanh tay.
+            loi_dao_lr = []
+            for diem_r, diem_l in ((6, 7), (12, 13)):
+                p_r, p_l = pts.get(diem_r), pts.get(diem_l)
+                if p_r and p_l and p_r["x"] != "" and p_l["x"] != "":
+                    # L (điểm lẻ) ở bên trái ảnh: x(L) phải nhỏ hơn x(R).
+                    if float(p_l["x"]) > float(p_r["x"]):
+                        loi_dao_lr.append(f"{diem_l}/{diem_r}")
+            if loi_dao_lr:
+                flag("oms", img, vi_tri, "pose_dao_lr", "cao", "Bài 4",
+                     "đảo trái/phải ở cặp điểm " + ", ".join(loi_dao_lr))
 
 # =====================================================================
 # TUỲ CHỌN (+)
