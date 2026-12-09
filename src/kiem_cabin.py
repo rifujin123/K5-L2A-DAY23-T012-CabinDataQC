@@ -22,6 +22,10 @@ chạy thử trên dòng sai cố ý và dòng đúng trước khi tin; không d
 """
 import argparse, csv, json, math, os, re, statistics
 from collections import Counter, defaultdict
+from itertools import combinations
+
+import numpy as np
+from PIL import Image, ImageDraw
 
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
@@ -188,7 +192,7 @@ def todo2_hoso_chia_tap_ma_tran(L):
         source = r.get("source", "").strip()
         split = L["chia_tap"].get(ten_file, "").strip()
         if split:
-            if source != "real" and split == "test":
+            if source == "synth" and split == "test":
                 flag("hoso", ten_file, "split", "synth_trong_test", "cao", "Ô 3",
                      f"dữ liệu synthetic ({pid}) nằm trong tập test")
             if pid:
@@ -198,6 +202,8 @@ def todo2_hoso_chia_tap_ma_tran(L):
             if nguoi:
                 dem_ma_tran[(nguoi.get("phu_kien", "").strip(), r.get("light", "").strip())] += 1
 
+    # Theo docs/ma-quy-tac.md ("một người nhiều tập") và nguyên tắc person-disjoint,
+    # một person_id không được xuất hiện ở quá 1 tập (train/val/test).
     for pid in sorted(tap_cua_nguoi):
         splits = tap_cua_nguoi[pid]
         if len(splits) > 1:
@@ -223,7 +229,72 @@ def todo3_dms_su_kien_vs_frame(L):
     Sau giờ thực hành, bổ sung nhãn frame ngoài GIA_TRI và hai sự kiện cùng loại chồng nhau.
     Dùng các mã quy tắc trong bảng mã QC để report được chấm đúng loại lỗi.
     """
-    pass
+    nhan_su_kien = {
+        "eyes_closed": ("eye", "closed", 16),
+        "yawn": ("mouth", "yawn", 30),
+        "phone": ("gaze", "phone", 30),
+    }
+    for clip in sorted(set(L["frames"]) | set(L["events"])):
+        frames = {int(r["frame"]): r for r in L["frames"].get(clip, [])}
+        events = L["events"].get(clip, [])
+        hop_le = defaultdict(list)
+        khoang_phu = defaultdict(list)
+        for e in events:
+            start, end, ten = int(e["start"]), int(e["end"]), e["event"]
+            if ten not in nhan_su_kien:
+                continue
+            # Sự kiện đảo start/end đã được dms_bang_su_kien báo end_nho_hon_start;
+            # vẫn chuẩn hoá khoảng để không báo nhầm frame_thieu_su_kien.
+            khoang_phu[ten].append((min(start, end), max(start, end)))
+            if start <= end:
+                hop_le[ten].append((start, end, e))
+
+        for cot, gia_tri in GIA_TRI.items():
+            sai = [n for n, r in frames.items() if r[cot] not in gia_tri]
+            for start, end in gop_frame(sai):
+                flag("dms", clip, f"{start}-{end}", "gia_tri_khong_hop_le", "cao", "DMS",
+                     f"{cot}: giá trị ngoài tập cho phép")
+
+        for ten, (cot, gia_tri, toi_thieu) in nhan_su_kien.items():
+            ds = sorted(hop_le[ten], key=lambda x: (x[0], x[1]))
+            bi_chong = set()
+            for i, (start, end, e) in enumerate(ds):
+                for j, (start2, end2, e2) in enumerate(ds[i + 1:], start=i + 1):
+                    if start2 > end:
+                        break
+                    flag("dms", clip, f"{start2}-{min(end, end2)}", "chong_lan", "cao", "DMS",
+                         f"{ten}: dòng {e['row']} và {e2['row']} chồng lấn")
+                    if end - start + 1 >= toi_thieu:
+                        bi_chong.add(j)
+
+            for i, (start, end, e) in enumerate(ds):
+                # Bỏ qua sự kiện quá ngắn (đã báo su_kien_qua_ngan) và sự kiện chồng lấn trùng lặp
+                # (đã báo chong_lan) để tránh phát cờ nhầm su_kien_vs_frame.
+                if end - start + 1 < toi_thieu or i in bi_chong:
+                    continue
+                trong_doan = [frames[n] for n in sorted(frames) if start <= n <= end]
+                if ten == "eyes_closed":
+                    mo = [int(r["frame"]) for r in trong_doan if r["eye"] == "open"]
+                    for a, b in gop_frame(mo):
+                        flag("dms", clip, f"{a}-{b}", "su_kien_vs_frame", "cao", "DMS",
+                             f"dòng {e['row']}: {ten} chứa frame eye=open")
+                elif len(trong_doan) == end - start + 1:
+                    so_khop = sum(r[cot] == gia_tri for r in trong_doan)
+                    if so_khop * 2 < len(trong_doan):
+                        flag("dms", clip, f"{start}-{end}", "su_kien_vs_frame", "cao", "DMS",
+                             f"dòng {e['row']}: {ten}, {cot}={gia_tri} chỉ {so_khop}/{len(trong_doan)} frame")
+
+            # Số frame thực phải liên tiếp; không nối hai frame qua một frame thiếu.
+            so_frame = sorted(n for n, r in frames.items() if r[cot] == gia_tri)
+            for start, end in gop_frame(so_frame):
+                dai = end - start + 1
+                if dai < toi_thieu:
+                    continue
+                phu = any(max(0, min(end, e_end) - max(start, e_start) + 1) * 2 >= dai
+                          for e_start, e_end in khoang_phu[ten])
+                if not phu:
+                    flag("dms", clip, f"{start}-{end}", "frame_thieu_su_kien", "cao", "DMS",
+                         f"{cot}={gia_tri}: {dai} frame, không có {ten} phủ ít nhất một nửa")
 
 def todo4_dms_ear(L):
     """TODO-4 (DMS × Bài 3). EAR đối chiếu nhãn eye — NGƯỠNG THEO TỪNG CLIP.
@@ -330,7 +401,65 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    kich_thuoc = {anh["id"]: (anh["width"], anh["height"]) for anh in L["coco"]["images"]}
+    for img, anns in L["anh"].items():
+        nguoi = []
+        mat_na = []
+        day_cheo_theo_ghe = defaultdict(list)
+        width, height = kich_thuoc[img]
+        for ann in anns:
+            lop = L["ten_lop"][ann["category_id"]]
+            at = ann.get("attributes", {})
+            if lop == "person":
+                nguoi.append(ann)
+            if lop != "seatbelt":
+                continue
+
+            # Một annotation có thể gồm nhiều polygon rời; lấy hợp các pixel.
+            raster = Image.new("1", (width, height))
+            draw = ImageDraw.Draw(raster)
+            for polygon in ann.get("segmentation", []):
+                if len(polygon) >= 6 and len(polygon) % 2 == 0:
+                    draw.polygon(list(zip(polygon[::2], polygon[1::2])), fill=1)
+            pixels = np.asarray(raster)
+            dien_tich = np.count_nonzero(pixels)
+            if not dien_tich:
+                continue
+            mat_na.append((ann["id"], pixels, dien_tich))
+            if at.get("part") == "diagonal" and at.get("seat"):
+                day_cheo_theo_ghe[at["seat"]].append((ann["id"], pixels))
+
+        for ann in nguoi:
+            at = ann.get("attributes", {})
+            ghe = at.get("seat")
+            if not ghe:
+                continue
+            day_cheo = day_cheo_theo_ghe.get(ghe, [])
+            pid = ann["id"]
+            if at.get("belt") == "fastened" and not day_cheo:
+                flag("oms", img, f"ann={pid}", "thieu_mat_na", "cao", "Bài 2",
+                     f"{ghe}: belt=fastened nhưng không có mặt nạ diagonal")
+
+            pose = L["pose"].get(pid, {})
+            co_tay = []
+            for diem in (10, 11):
+                p = pose.get(diem)
+                if not p or p["occluded"] != "0" or p["outside"] != "0" or not p["x"] or not p["y"]:
+                    continue
+                x, y = float(p["x"]), float(p["y"])
+                if 0 <= x < width and 0 <= y < height:
+                    co_tay.append((diem, int(x), int(y)))
+            for mid, pixels in day_cheo:
+                diem_bi_phu = [str(diem) for diem, x, y in co_tay if pixels[y, x]]
+                if diem_bi_phu:
+                    flag("oms", img, f"ann={mid};{pid}", "mat_na_phu_tay", "cao", "Bài 2",
+                         f"{ghe}: mặt nạ diagonal phủ cổ tay Visible {', '.join(diem_bi_phu)}")
+
+        for (id_a, pixels_a, area_a), (id_b, pixels_b, area_b) in combinations(mat_na, 2):
+            ty_le = np.count_nonzero(pixels_a & pixels_b) / min(area_a, area_b)
+            if ty_le > 0.30:
+                flag("oms", img, f"ann={id_a};{id_b}", "mat_na_trung", "cao", "Bài 2",
+                     f"Chồng {ty_le:.1%} diện tích mặt nạ nhỏ hơn")
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).

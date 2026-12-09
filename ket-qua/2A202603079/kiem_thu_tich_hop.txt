@@ -1,0 +1,47 @@
+test_each_clip_has_its_own_baseline (test_ear_landmark_qc.EarTest.test_each_clip_has_its_own_baseline) ... ok
+test_each_eye_has_its_own_baseline (test_ear_landmark_qc.EarTest.test_each_eye_has_its_own_baseline) ... ok
+test_five_deliberately_wrong_cases (test_ear_landmark_qc.EarTest.test_five_deliberately_wrong_cases) ... ok
+test_five_valid_cases (test_ear_landmark_qc.EarTest.test_five_valid_cases) ... ok
+test_gap_or_missing_points_breaks_a_run (test_ear_landmark_qc.EarTest.test_gap_or_missing_points_breaks_a_run) ... ok
+test_missing_one_eye_does_not_hide_other_eye (test_ear_landmark_qc.EarTest.test_missing_one_eye_does_not_hide_other_eye) ... ok
+test_no_open_frames_or_no_points_is_safe (test_ear_landmark_qc.EarTest.test_no_open_frames_or_no_points_is_safe) ... ok
+test_absent_frame_landmarks_are_reported (test_ear_landmark_qc.LandmarkTest.test_absent_frame_landmarks_are_reported) ... ok
+test_consecutive_frames_merge_but_gap_does_not (test_ear_landmark_qc.LandmarkTest.test_consecutive_frames_merge_but_gap_does_not) ... ok
+test_five_deliberately_wrong_cases (test_ear_landmark_qc.LandmarkTest.test_five_deliberately_wrong_cases) ... ok
+test_five_valid_cases (test_ear_landmark_qc.LandmarkTest.test_five_valid_cases) ... ok
+test_missing_skeleton_is_checked_for_each_group (test_ear_landmark_qc.LandmarkTest.test_missing_skeleton_is_checked_for_each_group) ... ok
+test_cab_l01_hoso_perfect_precision_and_recall (test_hoso_qc.CabL01HosoRegressionTest.test_cab_l01_hoso_perfect_precision_and_recall) ... E:\github\K5-L2A-DAY23-T012-CabinDataQC-rifujin123\src\kiem_cabin.py:58: ResourceWarning: unclosed file <_io.TextIOWrapper name='E:\\github\\K5-L2A-DAY23-T012-CabinDataQC-rifujin123\\luyen\\CAB-L01\\hoso\\muc_tieu.json' mode='r' encoding='utf-8'>
+  L["muc_tieu"] = json.load(open(os.path.join(hd, "muc_tieu.json"), encoding="utf-8"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+E:\github\K5-L2A-DAY23-T012-CabinDataQC-rifujin123\src\kiem_cabin.py:80: ResourceWarning: unclosed file <_io.TextIOWrapper name='E:\\github\\K5-L2A-DAY23-T012-CabinDataQC-rifujin123\\luyen\\CAB-L01\\oms\\so_do_ghe.json' mode='r' encoding='utf-8'>
+  L["vung_ghe"] = json.load(open(os.path.join(od, "so_do_ghe.json"), encoding="utf-8"))["vung"]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_5_ca_dung_khong_lo_danh_tinh (test_hoso_qc.DanhTinhNangCaoTest.test_5_ca_dung_khong_lo_danh_tinh) ... ok
+test_5_ca_sai_danh_tinh (test_hoso_qc.DanhTinhNangCaoTest.test_5_ca_sai_danh_tinh) ... ok
+test_5_ca_dung_hop_le_ra_0_co (test_hoso_qc.Todo1PhieuDongYTest.test_5_ca_dung_hop_le_ra_0_co) ... ok
+test_5_ca_sai_co_y_ra_du_5_co (test_hoso_qc.Todo1PhieuDongYTest.test_5_ca_sai_co_y_ra_du_5_co) ... ok
+test_bien_kiem_cheo_train_val_va_source_khong_xac_dinh (test_hoso_qc.Todo2ChiaTapMaTranTest.test_bien_kiem_cheo_train_val_va_source_khong_xac_dinh)
+Kiểm thử hai ca biên từ kiểm chéo của Lê Tuấn Khôi (kiem_cheo_hoso_Khoi.md). ... ok
+test_chia_tap_va_ma_tran_phu (test_hoso_qc.Todo2ChiaTapMaTranTest.test_chia_tap_va_ma_tran_phu) ... ok
+test_csv_bom_and_invalid_position (test_qc.GradingTest.test_csv_bom_and_invalid_position) ... ok
+test_duplicate_and_clip_warning_do_not_increase_recall (test_qc.GradingTest.test_duplicate_and_clip_warning_do_not_increase_recall) ... ok
+test_optional_false_positive_does_not_lower_required_precision (test_qc.GradingTest.test_optional_false_positive_does_not_lower_required_precision) ... ok
+test_overlapping_location_does_not_match_other_type (test_qc.GradingTest.test_overlapping_location_does_not_match_other_type) ... ok
+test_report_comparison_ignores_order_and_preserves_counts_and_evidence (test_qc.GradingTest.test_report_comparison_ignores_order_and_preserves_counts_and_evidence) ... ok
+test_thresholds_are_closed_at_lower_bound (test_qc.GradingTest.test_thresholds_are_closed_at_lower_bound) ... ok
+test_ffmpeg_no_output_is_an_error (test_qc.StudentToolsTest.test_ffmpeg_no_output_is_an_error) ... ok
+test_missing_age_can_be_reported_alongside_duplicate_seat (test_qc.StudentToolsTest.test_missing_age_can_be_reported_alongside_duplicate_seat) ... ok
+test_cab_l01_todo3_zero_false_positives (test_todo3.EventFrameTest.test_cab_l01_todo3_zero_false_positives) ... ok
+test_event_consistency_and_half_threshold (test_todo3.EventFrameTest.test_event_consistency_and_half_threshold) ... ok
+test_invalid_value_overlap_and_invalid_intervals (test_todo3.EventFrameTest.test_invalid_value_overlap_and_invalid_intervals) ... ok
+test_inverted_event_does_not_flag_missing_event (test_todo3.EventFrameTest.test_inverted_event_does_not_flag_missing_event) ... ok
+test_missing_events_and_half_coverage (test_todo3.EventFrameTest.test_missing_events_and_half_coverage) ... ok
+test_missing_frame_does_not_join_runs_or_infer_event_proportion (test_todo3.EventFrameTest.test_missing_frame_does_not_join_runs_or_infer_event_proportion) ... ok
+test_overlapping_duplicate_event_does_not_double_flag_su_kien_vs_frame (test_todo3.EventFrameTest.test_overlapping_duplicate_event_does_not_double_flag_su_kien_vs_frame) ... ok
+test_short_blink_event_does_not_double_flag_su_kien_vs_frame (test_todo3.EventFrameTest.test_short_blink_event_does_not_double_flag_su_kien_vs_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.591s
+
+OK

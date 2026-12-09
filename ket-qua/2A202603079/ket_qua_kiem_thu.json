@@ -33,5 +33,25 @@
   },
   "CAB_B01_own_flags": 6,
   "CAB_B01_ground_truth_available": false,
-  "peer_review": "Chờ Lê Tuấn Khôi kiểm chéo; không xác nhận thay sinh viên"
+  "peer_review": "Chờ Lê Tuấn Khôi kiểm chéo; không xác nhận thay sinh viên",
+  "historical_results_commit": "e880f9c",
+  "integration": {
+    "base_main": "516ace1bf88c5095dab45835e5bd0a71e5c76301",
+    "tests_passed": 35,
+    "training_flags": 36,
+    "training_precision": 0.9230769230769231,
+    "training_recall": 0.9230769230769231,
+    "CAB_B01_flags": 51,
+    "issue_id_mapping": {
+      "I-019": "I-032",
+      "I-020": "I-033",
+      "I-021": "I-034",
+      "I-022": "I-035",
+      "I-023": "I-036",
+      "I-024": "I-037"
+    },
+    "preserved_main_issues": 31,
+    "merged_issue_count": 37,
+    "peer_review": "Chờ Lê Tuấn Khôi"
+  }
 }
