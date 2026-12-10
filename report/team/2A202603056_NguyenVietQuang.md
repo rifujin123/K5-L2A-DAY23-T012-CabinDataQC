@@ -40,20 +40,27 @@ Các kết quả đã được ghi vào issue list; nhãn gốc được giữ n
 
 ### Phát hiện pose khi kiểm mẫu ngoài cờ
 
-Khi kiểm thêm ảnh oms_0003 và oms_0007 theo phản hồi review, phát hiện ba nhóm trạng thái che khuất bị gán sai và ghi thành I-042–I-044:
+Kiểm chéo mới của Thường mở rộng rà ảnh đến ảnh 14. Có 15 mục OMS thủ công trong issue list (I-042–I-044, I-047–I-058); I-048 ở ảnh 5 còn cần đối chiếu ảnh nền, các mục còn lại đã được xác nhận. Nhãn nguồn vẫn được giữ nguyên:
 
-| Ảnh | Annotation | Điểm | Nhãn hiện tại | Kết quả review |
-|---:|---|---|---|---|
-| 3 | ann=18 (S4) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
-| 7 | ann=41 (child) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
-| 7 | ann=38 (adult) | 12, 13 | occluded=0 | Hai điểm bị em bé che; đổi occluded thành 1 |
-| 8 | ann=48 (adult, S3) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
+| Ảnh | Annotation | Điểm / phát hiện | Kết quả review |
+|---:|---|---|---|
+| 3 | ann=18 (S4) | 14, 15 | Đang `occluded=1`, nhưng nhìn thấy; đề xuất Visible. |
+| 5 | ann=31 (S4) | 14, 15 | Đang `occluded=1`; reviewer thấy có vẻ nhìn được, cần xác nhận trên ảnh nền trước khi đổi. |
+| 7 | ann=41 (child), ann=38 (adult) | 14, 15; 12, 13 | Gối trẻ đang Occluded nhưng thấy được; hông người lớn đang Visible nhưng bị trẻ che. |
+| 8 | ann=48 (S3) | 14, 15 | Đang `occluded=1`, nhưng nhìn thấy; đề xuất Visible. |
+| 11 | ann=76; anns 67, 70, 73, 76, 79 | Gối 14, 15; hông 12, 13 của cả năm người | Gối S4 nhìn thấy dù đang Occluded; các hông đang Visible nhưng bị dây ngang che. |
+| 12 | anns 82, 85 | Vai 6/7 và hông 12, 13 | Các điểm đang Visible nhưng bị dây che; đề xuất Occluded. |
+| 13 | anns 88, 92, 95 | Vai 6/7 và hông 12, 13 | Các điểm đang Visible nhưng bị dây che; đề xuất Occluded. |
+| 14 | ann=98; ann=102 | Vai 6 và hông 12, 13; gối 14, 15 | Vai/hông S1 bị dây che; gối S4 nhìn thấy dù đang Occluded. |
+| 36 | ann=237 là `child_seat` tại S3 | Thiếu box `person` và pose của trẻ | Ghi nhận thiếu annotation người; không dùng ID ghế trẻ em làm ID người. |
 
-Đây là lỗi checker bỏ sót khi lấy mẫu ngoài cờ, không phải dạng lỗi TODO-7 hiện kiểm tra được từ pose_points.csv. Ảnh oms_0008 ann=48, point 14–15 đã được ghi thành I-047.
+Đây là các ca kiểm tay mà checker TODO-7 không thể kết luận chỉ từ `pose_points.csv`; `thieu_pose` chỉ phát hiện khi box `person` đã tồn tại. Các tọa độ, hướng xử lý và căn cứ ảnh được lưu trong `ket-qua/issue_list.csv` và [báo cáo kiểm chéo của Thường](kiem_cheo_pose_Thuong.md). Không sửa nhãn nguồn trong gói QC.
+
+Thường cũng nêu các điểm vai/hông tại ảnh 8–10 cần đối chiếu ảnh nền (ngoài ann=48, điểm 14–15 đã xác nhận ở ảnh 8). Chúng chưa được ghi là lỗi thật vì lớp phủ chưa đủ căn cứ để chốt Occluded.
 
 ## Kết luận
 
-Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Kiểm mẫu ngoài cờ phát hiện thêm bốn nhóm lỗi trạng thái pose; các hướng xử lý đã được ghi vào issue list. Nhãn nguồn vẫn được giữ nguyên trong gói QC.
+Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Kiểm mẫu ngoài cờ và kiểm chéo mới phát hiện 15 issue OMS thủ công, gồm trạng thái che khuất và một người/pose bị thiếu; các hướng xử lý đã được ghi vào issue list. Những điểm còn cần đối chiếu ở ảnh 8–10 được giữ tách biệt. Nhãn nguồn vẫn được giữ nguyên trong gói QC.
 
 ## Điều rút ra
 

@@ -11,14 +11,14 @@ Người lập: Nguyễn Viết Quang (2A202603056) · Ngày: 2026-12-10 · Guid
 | OMS (Bài 1, 2, 4) | 40 ảnh / 264 annotation COCO / 1.632 điểm pose | 12 | 12 |
 | **Tổng** |  | **55** | **50** |
 
-Report được sinh từ nhãn gốc CAB-B01. Nhãn nguồn vẫn được giữ nguyên; các phát hiện và hướng sửa được ghi trong issue list.
+Report được sinh từ nhãn gốc CAB-B01. Nhãn nguồn vẫn được giữ nguyên; các phát hiện và hướng sửa được ghi trong issue list. Con số 55 là cờ tự động trong `report_CAB-B01.csv`; `issue_list.csv` có 58 mục vì còn ghi các phát hiện kiểm tay và trường hợp cần xác minh.
 
 ## 2. Người xem gì
 
 - Đã đối chiếu 26 cờ DMS/OMS bằng video, ảnh và overlay: 14 DMS và toàn bộ 12 cờ OMS mức cao. Có 25/26 cờ chỉ đúng lỗi cần kiểm (ước lượng precision kiểm tay 96,2%); một cờ thieu_mat_na ở ảnh 38 chỉ sai nguyên nhân — lỗi thật là seat của ann=246 bị gán S4 thay vì S3 (I-031).
 - Đã rà 29 cờ hồ sơ theo các bảng nguồn; 18 issue hồ sơ gộp các trường hợp cùng nguyên nhân. Các hướng xử lý và bằng chứng nằm ở I-001–I-018. DMS được ghi tại I-019–I-023, I-032–I-037, I-045–I-046; OMS được ghi tại I-024–I-031, I-038–I-044 và I-047.
-- Mẫu kiểm pose ngoài cờ TODO-7: xem oms_0003, oms_0007, oms_0008. Ảnh 3 đã có cờ Bài 1 nhưng pose ann=18 không bị TODO-7 gắn cờ; ảnh 7 và 8 không có cờ OMS trong report. Phát hiện bốn nhóm trạng thái pose Visible/Occluded bị gán sai: ann=18 ở ảnh 3, ann=41 và ann=38 ở ảnh 7, ann=48 ở ảnh 8 (I-042–I-044, I-047).
-- Mẫu ngoài cờ được chọn theo ảnh, không phải mẫu ngẫu nhiên. Bốn nhóm sai trên ba ảnh cho thấy checker có thể bỏ sót lỗi pose nhìn thấy bằng mắt; không dùng mẫu nhỏ này để suy ra recall toàn lô.
+- Mẫu kiểm pose ngoài cờ được mở rộng theo báo cáo kiểm chéo của Thường đến ảnh 14 và ảnh 36. Issue list hiện ghi I-042–I-044 và I-047–I-058: 15 mục OMS thủ công, gồm 14 ca đã xác nhận và I-048 ở ảnh 5 còn cần đối chiếu ảnh nền; có một trẻ ở S3 ảnh 36 thiếu box `person` và pose. Các ca gồm ảnh 3, 5, 7, 8, 11–14 và 36.
+- Các điểm vai/hông khác tại ảnh 8–10 được ghi nhận là cần đối chiếu ảnh nền; chưa kết luận lỗi và chưa thêm vào issue list. Mẫu ngoài cờ được chọn theo ảnh, không phải mẫu ngẫu nhiên; không dùng mẫu này để suy ra recall toàn lô.
 
 ## 3. Rủi ro đã biết
 
@@ -30,4 +30,4 @@ Report được sinh từ nhãn gốc CAB-B01. Nhãn nguồn vẫn được gi�
 
 - **Đề xuất: Hold**, chờ nhóm thống nhất.
 - Lý do: còn lỗi đồng ý và thông tin định danh cần xử lý trước khi phát hành (I-001–I-011), rò rỉ người và synthetic trong test (I-012–I-015), cùng lỗi nhãn DMS/OMS đã ghi trong issue list. Chỉ số lô luyện đạt mục tiêu không thay thế việc xử lý các lỗi của CAB-B01.
-- Trước khi gửi khách: xử lý các issue theo phân công, gồm sửa bốn nhóm pose ghi trong I-042–I-044 và I-047; chạy lại QC trên bản dữ liệu sau remediation và soát report/issue list mới. Việc sửa dữ liệu nguồn cần do nhóm phụ trách nhãn thực hiện.
+- Trước khi gửi khách: xử lý các issue theo phân công, gồm các phát hiện thủ công I-042–I-044 và I-047–I-058; xác minh các điểm còn mở ở ảnh 8–10; chạy lại QC trên bản dữ liệu sau remediation và soát report/issue list mới. Việc sửa dữ liệu nguồn cần do nhóm phụ trách nhãn thực hiện.
