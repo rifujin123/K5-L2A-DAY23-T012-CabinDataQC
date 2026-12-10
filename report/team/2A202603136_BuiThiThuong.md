@@ -20,6 +20,10 @@ Em đối chiếu ảnh và lớp nhãn box, mặt nạ, pose trong CVAT với I
 
 ## Kết luận và điều rút ra
 
-**Pass sơ bộ cho checker TODO-6**, không phải quyết định release lô. Kiểm thử cục bộ đạt 18 ca, gồm kiểm ngưỡng chồng đúng 30%; lô luyện bắt được 2/2 lỗi TODO-6 trong đáp án. Kiểm tay các ca trên chưa chứng minh checker không bỏ sót trên toàn bộ CAB-B01. Phần kiểm chéo TODO-7 chưa được chốt trong báo cáo này.
+**Pass sơ bộ cho checker TODO-6**, không phải quyết định release lô. Kiểm thử cục bộ đạt 18 ca, gồm kiểm ngưỡng chồng đúng 30%; lô luyện bắt được 2/2 lỗi TODO-6 trong đáp án. Kiểm tay các ca trên chưa chứng minh checker không bỏ sót trên toàn bộ CAB-B01. Phần kiểm chéo TODO-7 được báo cáo riêng trong [kiem_cheo_pose_Thuong.md](./kiem_cheo_pose_Thuong.md).
 
 Ảnh 21 cho thấy không nên đổi trạng thái pose chỉ để tắt cờ: cổ tay 10 vẫn nhìn thấy và che một phần dây, nên giữ Visible và chỉ chỉnh mặt nạ để loại vùng cổ tay. Ảnh 38 cho thấy cờ máy có thể phát hiện đúng mâu thuẫn nhưng chỉ ra sai loại lỗi. Giữ nguyên cờ để truy vết, ghi cách xử lý trong issue và không sửa dữ liệu gốc của lab.
+
+**Ca đối chứng cho hình dạng mặt nạ:** Ở [ảnh OMS 22](../../lo/CAB-B01/oms/anh/oms_0022.jpg), mặt nạ dây chéo S2 (`ann=155`) có hai polygon trong cùng một annotation, chừa khoảng trống ở đoạn dây bị tay che. Checker không báo `mat_na_phu_tay`. Đây là ví dụ đối chiếu cho ảnh 21: giữ điểm cổ tay Visible, chỉ tô hai đoạn dây còn nhìn thấy. Nhận xét này chỉ áp dụng cho biên mặt nạ, không xác nhận thuộc tính `occluded` của dây.
+
+**Giới hạn phát hiện khi rà tay:** Ở [ảnh OMS 07](../../lo/CAB-B01/oms/anh/oms_0007.jpg), dây chéo S3 (`ann=39`) bị em bé ngồi phía trước che một đoạn theo đối chiếu ảnh nền, nhưng nhãn COCO ghi `occluded=false`. Report chạy thử không có cờ TODO-6 cho ảnh này. Ba quy tắc bắt buộc chưa kiểm trạng thái che khuất của chính dây; không thể suy ra trạng thái đó chỉ từ box người hoặc từ phần chồng các lớp nhãn. Đề xuất rà thuộc tính `occluded` và biên mặt nạ theo phần dây nhìn thấy. Đây là phát hiện kiểm tay ngoài phạm vi ba quy tắc, không làm thay đổi kết quả 4/5 cờ đúng loại.
