@@ -5,29 +5,33 @@
 | Task | Người phụ trách / đã có chưa | Quang cần làm |
 |---|---|---|
 | TODO-1/2, issue hồ sơ `I-001`–`I-018` | Giang — **đã làm** | Chỉ rà lại nếu report cuối phát sinh khác biệt. |
-| TODO-3, issue DMS `I-019`–`I-023` | Khôi — **đã làm**; báo cáo cá nhân còn bản nháp | Nhờ Khôi cập nhật sau khi có kết quả tích hợp cuối. |
-| TODO-4/5 | Mạnh — **chưa thấy bàn giao**, hàm còn `pass` | Chờ code, test và kết quả CAB-L01 từ Mạnh. |
-| TODO-6, xác nhận cờ OMS cao | Thường — **chưa thấy bàn giao**, hàm còn `pass` | Chờ TODO-6 và xác nhận OMS; Thường cũng kiểm chéo TODO-7. |
-| TODO-7 pose | Quang — code và test đã làm; CAB-L01 bắt đúng `ann=54/69` | Chờ Thường xác nhận nghĩa “mốc đầu 1–5” và kiểm chéo bằng xem ảnh. |
-| Report CAB-B01 / issue list | Report hiện có 40 cờ (29 hồ sơ, 8 DMS, 3 OMS); issue list có 26 mục, gồm 3 OMS đã được review | Sau khi ghép TODO-4/5/6, sinh lại report và thêm mọi cờ OMS mới đã xác nhận. |
-| Báo cáo nhóm / cá nhân | Ô 4 còn trống; mới có báo cáo Giang và Khôi (bản nháp) | Quang điền Ô 4, viết báo cáo mình, nhắc Mạnh/Thường nộp báo cáo. Mẫu Ô 5 có sẵn tại `mau/tu_cham.csv`. |
+| TODO-3, issue DMS `I-019`–`I-023`, `I-045`–`I-046` | Khôi — **đã làm** theo cập nhật nhóm | Bản báo cáo Khôi trong checkout này vẫn ghi “bản nháp”; đồng bộ nội dung trước khi nộp nếu chưa có bản mới. |
+| TODO-4/5 | Mạnh — đã tích hợp từ `main`; code, test và báo cáo có trong repo | Đã chạy chung trong bộ test tích hợp; các issue DMS `I-032`–`I-037` đã có. |
+| TODO-6, xác nhận cờ OMS cao | Thường — đã tích hợp từ `main`; báo cáo và issue `I-024`–`I-031` có trong repo | Hai cờ nhầm `thieu_mat_na` còn thấy trên CAB-L01; chờ review/hiệu chỉnh quy tắc nếu cần. |
+| TODO-7 pose | Quang — code, test, báo cáo cá nhân; CAB-L01 khớp `ann=54/69` | Chốt `ann=194` là `UNCERTAIN_SCOPE`; cập nhật kiểm chéo Thường đến ảnh 14 và ghi các phát hiện thủ công I-042–I-044, I-047–I-058. Các điểm phụ ở ảnh 8–10 còn cần xác minh ảnh nền. |
+| Report CAB-B01 / issue list | Report tự động có 55 cờ (29 hồ sơ, 14 DMS, 12 OMS); issue list cập nhật đến I-058 | Giữ nguyên nhãn nguồn; tách cờ tự động khỏi các phát hiện và mục cần kiểm tay thêm. |
+| Báo cáo nhóm / cá nhân | Báo cáo cá nhân Quang và Ô 4 nhóm đã điền | Ô 4 đề xuất Hold; chờ nhóm thống nhất quyết định cuối. |
 
 ## Quang làm ngay
 
 - [x] **Viết code TODO-7** trong `src/kiem_cabin.py`: phát hiện pose vắng, điểm vừa `occluded=1` vừa `outside=1`, thiếu `scope=UNCERTAIN_SCOPE` khi dưới 6 điểm Visible (`x/y` có, `occluded=0`, `outside=0`), và đảo trái/phải ở vai/hông. Theo quy ước trong `cabin_chuan.py`, pose đúng có `x(7)<x(6)` và `x(13)<x(12)`, nên báo đảo khi dấu bị ngược. Không kiểm trái/phải cổ tay. Cờ ghi theo `image_id` và `ann=<person_ann_id>`.
-- [x] **Viết test TODO-7** cho 4 lỗi và ca hợp lệ; đối chiếu đáp án CAB-L01: `CAB-L01-023` (`ann=54`, pose đảo L/R), `CAB-L01-025` (`ann=69`, thiếu scope). Cả 29 test trong repo đều đạt.
-- [ ] **Xác nhận với Thường** cách hiểu điều kiện “mốc đầu 1–5”; hiện code hiểu là có ít nhất một điểm trong nhóm 1–5 Visible.
+- [x] **Viết test TODO-7** cho 4 lỗi và ca hợp lệ; đối chiếu đáp án CAB-L01: `CAB-L01-023` (`ann=54`, pose đảo L/R), `CAB-L01-025` (`ann=69`, thiếu scope). Cả 41 test trong repo đều đạt sau tích hợp TODO-4/5/6.
+- [x] **Chốt hướng xử lý `ann=194`**: đặt `scope=UNCERTAIN_SCOPE` vì chỉ có 5 điểm Visible. Đã ghi hướng xử lý tại I-040; không cần chờ xác nhận thêm về ca này.
 - [x] **Review 3 cờ OMS hiện có**: ảnh 3 (`trung_ghe`) — `ann=18` gán S5 nhưng đúng là S4; ảnh 9 (`tre_ghe_lai`) — `ann=51` child gán S1, cờ đúng; ảnh 12 (`thieu_thuoc_tinh`) — `ann=85` thiếu `belt=fastened`. Đã ghi thành `I-024`–`I-026` trong issue list.
-- [ ] **Nhờ Thường kiểm chéo** 3 kết quả OMS và xác nhận cách hiểu “mốc đầu 1–5”. TODO-6 có thể sinh thêm cờ nên cần review lại sau khi tích hợp.
-- [ ] **Nhận phần còn thiếu:** Mạnh bàn giao TODO-4/5 và test; Thường bàn giao TODO-6, danh sách cờ OMS cao, và kiểm chéo TODO-7.
+- [x] **Rà lại pose CAB-B01**: bốn cờ tự động được ghi tại I-038–I-041; kiểm chéo mới mở rộng các phát hiện thủ công đến ảnh 14 và ảnh 36, ghi tại I-042–I-044 và I-047–I-058. Các điểm vai/hông ở ảnh 8–10 được giữ ở trạng thái cần xác minh, chưa kết luận lỗi.
+- [x] **Nhận phần còn thiếu:** TODO-4/5 của Mạnh và TODO-6 của Thường đã được tích hợp từ `main` cùng test/báo cáo trong repo.
 
 ## Sau khi nhận đủ phần nhóm
 
-- [ ] Chạy test và chấm CAB-L01 sau khi ghép đủ TODO-4/5/6; ghi precision/recall cuối. Kết quả hiện tại trước ghép đủ: precision bắt buộc 100,0%, recall 80,8% (21/26), đạt ngưỡng README recall ≥80%, precision ≥70%.
-- [ ] Sinh lại `ket-qua/report_CAB-B01.csv`; đối chiếu issue list, thêm mọi cờ OMS mức cao đã xem, chọn thêm mẫu DMS/hồ sơ để đủ ít nhất 20 cờ xác nhận.
-- [ ] Điền `report/team/group_report.md`: số liệu từ report cuối, cách lấy mẫu, lỗi thật/hợp lệ, mẫu ngoài cờ và giới hạn. Thống nhất quyết định Release/Hold/Rework với cả nhóm.
-- [ ] Tạo `report/team/2A202603056_NguyenVietQuang.md`; nhắc Mạnh/Thường hoàn tất báo cáo cá nhân và nhờ Khôi chốt báo cáo của mình.
-- [ ] Sao chép `mau/tu_cham.csv` thành `local/tu_cham_2A202603056.csv`, điền và nộp riêng trên LMS. Commit/push hồ sơ lên fork; nộp URL fork theo hạn của Coach.
+- [x] Chạy test và chấm CAB-L01 sau tích hợp: **41/41 test đạt**; precision bắt buộc **92,9%**, recall **100% (26/26)**, 40/40 điểm bắt buộc. Có 2 cờ nhầm TODO-6 (`thieu_mat_na`) cần lưu ý khi review.
+- [x] Sinh và rà `ket-qua/report_CAB-B01.csv`: **55 cờ** (29 hồ sơ, 14 DMS, 12 OMS). Không sửa nhãn nguồn vì QC yêu cầu ghi issue và hướng xử lý; không cần mở CVAT để hoàn thành phần này.
+- [x] Cập nhật `ket-qua/issue_list.csv` đến I-058; các issue thủ công không làm thay đổi 55 cờ trong report tự động.
+- [x] Điền `report/team/group_report.md` bằng số liệu, cách kiểm, rủi ro và đề xuất **Hold**; còn chờ nhóm thống nhất.
+- [x] Cập nhật báo cáo cá nhân Quang tại `report/team/2A202603056_NguyenVietQuang.md`.
+- [x] Ghi nhận Khôi và Giang đã hoàn tất phần việc theo cập nhật của bạn; kiểm tra cuối thấy báo cáo Khôi trong checkout vẫn ghi “bản nháp”, cần đồng bộ trước khi nộp nếu chưa có bản mới.
+- [x] Sao chép mẫu sang `local/tu_cham_2A202603056.csv` và điền bằng chứng cho Day21–23.
+- [ ] Tự chấm điểm 1–3 cho các buổi còn trống và xác nhận điểm Day21–23 trong Ô 5; tải file lên LMS bằng tài khoản cá nhân. Bản CSV đã điền bằng chứng, cột điểm còn trống để bạn tự đánh giá. URL fork cũng cần nộp trên LMS.
+- [ ] Nhận thống nhất của nhóm về quyết định lô Hold; sau đó rà diff cuối và push bản cập nhật tiếp theo nếu cần.
 
 ## Lệnh cần chạy
 
