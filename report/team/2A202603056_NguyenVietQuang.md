@@ -36,12 +36,24 @@ Quang đã review bốn cờ TODO-7 trong `ket-qua/report_CAB-B01.csv`; kết qu
 | 28 | `ann=194` | `pose_thieu_scope` | Năm mốc 1–5 đều Visible, tổng Visible là 5; pose có thể đúng nhưng vẫn cần `UNCERTAIN_SCOPE`. |
 | 31 | `ann=206` | `thieu_pose` | Review xác nhận person cần có pose 17 điểm. |
 
-Các kết quả đã được ghi vào issue list; nhãn gốc chưa được sửa trong CVAT. Với `ann=194`, nên đặt `scope=UNCERTAIN_SCOPE`: scope đánh dấu độ bao phủ pose không chắc chắn khi có ít hơn 6 điểm Visible, dù năm điểm hiện có được gán đúng. Cả năm điểm 1–5 đều Visible nên ca này thỏa điều kiện hiện đang dùng. Cách hiểu chung cho ca chỉ còn các mốc khác vẫn cần Thường xác nhận.
+Các kết quả đã được ghi vào issue list; nhãn gốc được giữ nguyên theo yêu cầu QC. Với ann=194, hướng xử lý đã chốt là đặt scope=UNCERTAIN_SCOPE vì tổng Visible là 5, thấp hơn ngưỡng 6, dù cả năm mốc 1–5 đều Visible. I-040 ghi rõ đề xuất sửa nhãn sau bước QC.
+
+### Phát hiện pose khi kiểm mẫu ngoài cờ
+
+Khi kiểm thêm ảnh oms_0003 và oms_0007 theo phản hồi review, phát hiện ba nhóm trạng thái che khuất bị gán sai và ghi thành I-042–I-044:
+
+| Ảnh | Annotation | Điểm | Nhãn hiện tại | Kết quả review |
+|---:|---|---|---|---|
+| 3 | ann=18 (S4) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
+| 7 | ann=41 (child) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
+| 7 | ann=38 (adult) | 12, 13 | occluded=0 | Hai điểm bị em bé che; đổi occluded thành 1 |
+
+Đây là lỗi checker bỏ sót khi lấy mẫu ngoài cờ, không phải dạng lỗi TODO-7 hiện kiểm tra được từ pose_points.csv. Ảnh oms_0008 cũng được báo là có một cờ bị sót; đang chờ xác định ann và point cụ thể trước khi ghi issue.
 
 ## Kết luận
 
-Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Các sửa nhãn trong CVAT còn chờ thực hiện; báo cáo này không đưa ra quyết định Release/Hold/Rework cho toàn lô.
+Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Kiểm mẫu ngoài cờ phát hiện thêm ba nhóm lỗi trạng thái pose; các hướng xử lý đã được ghi vào issue list. Nhãn nguồn vẫn được giữ nguyên trong gói QC.
 
 ## Điều rút ra
 
-Quy ước trái/phải phải dựa trên phía ảnh: điểm L lẻ nằm bên trái ảnh, vì vậy `x(L)<x(R)` là thứ tự đúng. Một cờ tự động là yêu cầu kiểm tra; các cờ CAB-B01 cần đối chiếu nhãn và ảnh trước khi kết luận hoặc sửa trong CVAT.
+Quy ước trái/phải phải dựa trên phía ảnh: điểm L lẻ nằm bên trái ảnh, vì vậy `x(L)<x(R)` là thứ tự đúng. Một cờ tự động là yêu cầu kiểm tra; các cờ CAB-B01 cần đối chiếu nhãn và ảnh trước khi ghi kết luận và hướng xử lý.
