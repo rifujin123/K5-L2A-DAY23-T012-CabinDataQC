@@ -47,12 +47,13 @@ Khi kiểm thêm ảnh oms_0003 và oms_0007 theo phản hồi review, phát hi�
 | 3 | ann=18 (S4) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
 | 7 | ann=41 (child) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
 | 7 | ann=38 (adult) | 12, 13 | occluded=0 | Hai điểm bị em bé che; đổi occluded thành 1 |
+| 8 | ann=48 (adult, S3) | 14, 15 | occluded=1 | Hai điểm Visible; đổi occluded thành 0 |
 
-Đây là lỗi checker bỏ sót khi lấy mẫu ngoài cờ, không phải dạng lỗi TODO-7 hiện kiểm tra được từ pose_points.csv. Ảnh oms_0008 cũng được báo là có một cờ bị sót; đang chờ xác định ann và point cụ thể trước khi ghi issue.
+Đây là lỗi checker bỏ sót khi lấy mẫu ngoài cờ, không phải dạng lỗi TODO-7 hiện kiểm tra được từ pose_points.csv. Ảnh oms_0008 ann=48, point 14–15 đã được ghi thành I-047.
 
 ## Kết luận
 
-Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Kiểm mẫu ngoài cờ phát hiện thêm ba nhóm lỗi trạng thái pose; các hướng xử lý đã được ghi vào issue list. Nhãn nguồn vẫn được giữ nguyên trong gói QC.
+Phần code, kiểm thử và review bốn cờ TODO-7 trên CAB-B01 đã hoàn tất. Trên lô luyện, hàm phát hiện đúng cả hai lỗi pose trong đáp án, đồng thời ca hợp lệ có cổ tay giao nhau không bị gắn cờ. Kiểm mẫu ngoài cờ phát hiện thêm bốn nhóm lỗi trạng thái pose; các hướng xử lý đã được ghi vào issue list. Nhãn nguồn vẫn được giữ nguyên trong gói QC.
 
 ## Điều rút ra
 
